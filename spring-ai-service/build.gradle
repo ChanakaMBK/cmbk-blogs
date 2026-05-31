@@ -1,0 +1,60 @@
+plugins {
+    id("java")
+    id("org.springframework.boot") version "3.4.3"
+    id("io.spring.dependency-management") version "1.1.7"
+}
+
+group = 'com.cmbk.blog.spring.ai'
+version = '0.0.1-SNAPSHOT'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(17)
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    // Spring Boot Web Starter
+    implementation 'org.springframework.boot:spring-boot-starter-web'
+
+    // AI Ollama dependencies
+    implementation 'org.springframework.ai:spring-ai-ollama-spring-boot-starter'
+
+    // Open AI (ChatGPT) dependencies
+    implementation 'com.theokanning.openai-gpt3-java:service:0.16.0'
+
+    // Unit testing
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+
+    // Lombok (Fixed duplicate issue)
+    compileOnly 'org.projectlombok:lombok'
+    annotationProcessor 'org.projectlombok:lombok'
+
+    // Loggers (Log4j)
+    implementation 'org.apache.logging.log4j:log4j-slf4j-impl:2.20.0'
+    implementation 'org.apache.logging.log4j:log4j-core:2.20.0'
+    implementation 'org.apache.logging.log4j:log4j-api:2.20.0'
+}
+
+dependencyManagement {
+    imports {
+        // Ensure compatibility with Spring Boot 3.4.3
+        mavenBom "org.springframework.ai:spring-ai-bom:1.0.0-M5"
+    }
+}
+
+tasks.named('test') {
+    useJUnitPlatform()
+}
+
+configurations {
+    all {
+        // Exclude Default Logging (Logback)
+        exclude group: 'org.springframework.boot', module: 'spring-boot-starter-logging'
+    }
+}
